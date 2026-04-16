@@ -1,0 +1,34 @@
+
+Vagrant.configure("2") do |config|
+  config.vm.provider "docker"
+
+  config.vm.define "manager01" do |m|
+    m.vm.provider "docker" do |d|
+      d.image = "docker:24-dind"
+      d.name = "manager01"
+      d.privileged = true
+      d.remains_running = true
+      d.cmd = ["dockerd-entrypoint.sh"]
+    end
+  end
+
+  config.vm.define "worker01" do |w|
+    w.vm.provider "docker" do |d|
+      d.image = "docker:24-dind"
+      d.name = "worker01"
+      d.privileged = true
+      d.remains_running = true
+      d.cmd = ["dockerd-entrypoint.sh"]
+    end
+  end
+
+  config.vm.define "worker02" do |w|
+    w.vm.provider "docker" do |d|
+      d.image = "docker:24-dind"
+      d.name = "worker02"
+      d.privileged = true
+      d.remains_running = true
+      d.cmd = ["dockerd-entrypoint.sh"]
+    end
+  end
+end

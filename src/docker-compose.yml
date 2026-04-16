@@ -1,0 +1,76 @@
+version: "3.9"
+
+services:
+  gateway:
+    image: norahara/gateway-service
+    networks:
+      - overlaynet
+    deploy:
+      replicas: 2
+
+  session:
+    image: norahara/session-service
+    networks:
+      - overlaynet
+    deploy:
+      replicas: 2
+
+  booking:
+    image: norahara/booking-service
+    networks:
+      - overlaynet
+    deploy: 
+      replicas: 2
+
+  hotel:
+    image: norahara/hotel-service
+    networks:
+      - overlaynet
+    deploy: 
+      replicas: 2
+
+  loyalty:
+    image: norahara/loyalty-service
+    networks:
+      - overlaynet
+    deploy: 
+      replicas: 2
+
+  payment: 
+    image: norahara/payment-service
+    networks:
+      - overlaynet
+    deploy: 
+      replicas: 2
+
+  report:
+    image: norahara/report-service
+    networks:
+      - overlaynet
+    deploy: 
+      replicas: 2
+
+  database:
+    image: norahara/database-service
+    networks:
+      - overlaynet
+    deploy: 
+      replicas: 2
+
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    networks:
+      - overlaynet
+    deploy:
+      placement:
+        constraints:
+          - node.role == manager
+
+networks:
+  overlaynet:
+    driver: overlay
